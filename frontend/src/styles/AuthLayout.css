@@ -1,0 +1,147 @@
+.auth-page {
+    display: flex;
+    height: 100vh;
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* ЛЕВАЯ ЧАСТЬ — ФОРМА */
+.auth-left {
+    width: 480px;
+    min-width: 420px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* ПРАВАЯ ЧАСТЬ — ФОН + ИНФО */
+.auth-right {
+    flex: 1;
+    background: linear-gradient(
+            to right,
+            rgba(0, 82, 67, 0.95) 5%,
+            rgba(0, 82, 67, 0.6) 35%,
+            rgba(0, 82, 67, 0.2) 100%
+    ),
+    url("../assets/pharma.png") center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 80px;
+}
+
+/* ИНФО БЛОК */
+.auth-info {
+    max-width: 420px;
+    color: white;
+}
+
+.auth-info h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.auth-info p {
+    font-size: 18px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.auth-info ul {
+    margin-top: 20px;
+    padding-left: 18px;
+}
+
+.auth-info li {
+    margin-bottom: 10px;
+}
+
+/* МОБИЛКА */
+@media (max-width: 900px) {
+    .auth-page {
+        flex-direction: column;
+    }
+
+    .auth-left {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .auth-right {
+        display: none;
+    }
+}
+.auth-card {
+    width: 100%;
+    max-width: 360px;
+}
+
+.auth-badge {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(63, 167, 163, 0.14);
+    color: #3FA7A3;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.auth-card h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.auth-card p {
+    margin: 10px 0 20px;
+    color: #6f8f83;
+}
+
+.auth-input {
+    width: 100%;
+    height: 52px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 82, 67, 0.15);
+    padding: 0 16px;
+    background: #f7faf8;
+}
+
+.auth-btn {
+    width: 100%;
+    height: 54px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #3FA7A3, #005243);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-link {
+    margin-top: 16px;
+    text-align: center;
+    cursor: pointer;
+    color: #005243;
+    font-weight: 600;
+}
+
+.input-error {
+    border-color: #d94f4f !important;
+    background: rgba(255, 245, 245, 0.95) !important;
+}
+
+.field-error {
+    display: block;
+    margin-top: -8px;
+    margin-bottom: 4px;
+    color: #d94f4f;
+    font-size: 13px;
+    font-weight: 600;
+}

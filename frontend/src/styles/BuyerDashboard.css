@@ -1,0 +1,626 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: #f4f8f6;
+}
+
+.buyer-page {
+    min-height: 100vh;
+    background:
+            radial-gradient(circle at 85% 10%, rgba(63, 167, 163, 0.22), transparent 28%),
+            linear-gradient(180deg, #005243 0%, #005243 260px, #f4f8f6 260px);
+    color: #005243;
+}
+
+.buyer-header {
+    height: 230px;
+    padding: 46px 72px;
+    color: white;
+}
+
+.buyer-header h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 600;
+}
+
+.buyer-header p {
+    margin-top: 12px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.buyer-shell {
+    max-width: none;
+    margin: -85px 0 0;
+    padding: 0 0 60px;
+}
+
+.buyer-tabs {
+    position: relative;
+    display: flex;
+    width: calc(100% - 144px);
+    margin: 0 72px 58px;
+    padding: 7px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 36px rgba(0, 82, 67, 0.22);
+}
+
+.buyer-tabs button {
+    position: relative;
+    z-index: 2;
+    width: 25%;
+    height: 54px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.buyer-slider {
+    position: absolute;
+    z-index: 1;
+    top: 7px;
+    left: 7px;
+    width: calc((100% - 14px) / 4);
+    height: 54px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(0, 82, 67, 0.22);
+    transition: transform 0.3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.buyer-slider.create {
+    transform: translateX(0);
+}
+
+.buyer-slider.my {
+    transform: translateX(100%);
+}
+
+.buyer-slider.deals {
+    transform: translateX(200%);
+}
+
+.buyer-slider.forecast {
+    transform: translateX(300%);
+}
+
+.buyer-tabs.create button:nth-of-type(1),
+.buyer-tabs.my button:nth-of-type(2),
+.buyer-tabs.deals button:nth-of-type(3),
+.buyer-tabs.forecast button:nth-of-type(4) {
+    color: #005243;
+}
+
+.buyer-tabs button:hover {
+    color: #ffffff;
+}
+
+.buyer-tabs.create button:nth-of-type(1):hover,
+.buyer-tabs.my button:nth-of-type(2):hover,
+.buyer-tabs.deals button:nth-of-type(3):hover,
+.buyer-tabs.forecast button:nth-of-type(4):hover{
+    color: #005243;
+}
+
+.buyer-card {
+    width: 100%;
+    max-width: 720px;
+    margin: 100px auto 0;
+    padding: 42px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 30px 80px rgba(0, 82, 67, 0.2);
+    border: 1px solid rgba(143, 185, 150, 0.35);
+}
+
+.buyer-card-header {
+    margin-bottom: 32px;
+}
+
+.buyer-badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(63, 167, 163, 0.14);
+    color: #3FA7A3;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.buyer-card h2 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.buyer-card p {
+    margin-top: 10px;
+    color: #6f8f83;
+    font-size: 16px;
+}
+
+.buyer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.buyer-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.buyer-input {
+    width: 100%;
+    height: 54px;
+    border: 1px solid rgba(0, 82, 67, 0.14);
+    border-radius: 16px;
+    background: #f7faf8;
+    padding: 0 18px;
+    font-size: 16px;
+    color: #005243;
+    outline: none;
+}
+
+.buyer-input:focus {
+    border-color: #3FA7A3;
+    box-shadow: 0 0 0 4px rgba(63, 167, 163, 0.14);
+    background: white;
+}
+
+.buyer-create-btn {
+    height: 58px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #3FA7A3, #005243);
+    color: white;
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 16px 30px rgba(63, 167, 163, 0.28);
+}
+
+.buyer-create-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 20px 38px rgba(0, 82, 67, 0.28);
+
+}
+
+.deals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.deal-card {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: #f7faf8;
+    border: 1px solid rgba(0, 82, 67, 0.12);
+}
+
+.deal-card-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.deal-card-top strong {
+    color: #005243;
+    font-size: 18px;
+}
+
+.deal-card-top span {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(63, 167, 163, 0.14);
+    color: #3FA7A3;
+    font-weight: 700;
+}
+
+.deal-card p {
+    margin: 4px 0;
+    color: #496f63;
+}
+
+.bids-status-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.bid-status-group h3 {
+    margin: 0 0 12px;
+    color: #005243;
+    font-size: 22px;
+}
+
+.bid-cancel-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e06b6b, #9f1f1f);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(159, 31, 31, 0.2);
+}
+
+.bid-cancel-btn:hover {
+    transform: translateY(-1px);
+}
+
+.bid-status-tabs {
+    position: relative;
+    display: flex;
+    background: rgba(0, 82, 67, 0.08);
+    border-radius: 22px;
+    padding: 6px;
+    margin: 20px 0 30px;
+    overflow: hidden;
+}
+
+.bid-status-tabs button {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: #6f8f83;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.bid-status-slider {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / 4);
+    height: calc(100% - 12px);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 22px rgba(0, 82, 67, 0.14);
+    transition: transform 0.3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.bid-status-slider.active {
+    transform: translateX(0);
+}
+
+.bid-status-slider.partially_filled {
+    transform: translateX(100%);
+}
+
+.bid-status-slider.expired {
+    transform: translateX(200%);
+}
+
+.bid-status-slider.cancelled {
+    transform: translateX(300%);
+}
+
+.bid-status-tabs.active button:nth-of-type(1),
+.bid-status-tabs.partially_filled button:nth-of-type(2),
+.bid-status-tabs.expired button:nth-of-type(3),
+.bid-status-tabs.cancelled button:nth-of-type(4) {
+    color: #005243;
+}
+
+.input-with-unit {
+    position: relative;
+}
+
+.input-with-unit .buyer-input {
+    padding-right: 92px;
+}
+
+.input-with-unit span {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6f8f83;
+    font-size: 14px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.buyer-total {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #005243;
+    font-weight: 600;
+}
+
+.buyer-total strong {
+    color: #3FA7A3;
+}
+
+.field-error {
+    margin-top: 4px;
+    margin-bottom: 6px;
+    color: #c62828;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.input-error {
+    border-color: #c62828 !important;
+    background: #fff5f5 !important;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.pay-button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 14px;
+    background: #006b57;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pay-button:hover {
+    background: #004f41;
+    transform: translateY(-1px);
+}
+
+.deals-layout {
+    width: calc(100% - 144px);
+    margin: 70px 72px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+}
+
+.deals-panel {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 42px;
+}
+
+.deals-panel h2 {
+    margin-bottom: 24px;
+}
+
+.deals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.deal-card {
+    width: 100%;
+    padding: 24px;
+    border-radius: 22px;
+    background: #f7faf8;
+    border: 1px solid rgba(0, 82, 67, 0.12);
+}
+
+.deal-card h3 {
+    margin: 0 0 18px;
+    color: #005243;
+}
+
+.deal-card p {
+    margin: 6px 0;
+    color: #496f63;
+    font-size: 16px;
+}
+
+.deal-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.deal-card-footer span {
+    font-weight: 800;
+    color: #005243;
+}
+
+.pay-button {
+    margin: 0 0 0 auto;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 14px;
+    background: #006b57;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.rate-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 14px;
+    background: #3FA7A3;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+    .deals-layout {
+        grid-template-columns: 1fr;
+        width: calc(100% - 40px);
+        margin: 60px 20px 0;
+    }
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    width: 420px;
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+}
+
+.stars {
+    display: flex;
+    gap: 10px;
+    font-size: 34px;
+    margin: 20px 0;
+}
+
+.star {
+    cursor: pointer;
+    color: #d4d4d4;
+}
+
+.star.active {
+    color: gold;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    height: 48px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.modal-actions .submit {
+    background: #006b57;
+    color: white;
+}
+
+.deal-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.deal-card-top h3 {
+    margin: 0;
+}
+
+.deal-card-top span {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(63, 167, 163, 0.14);
+    color: #3FA7A3;
+    font-weight: 800;
+}
+
+.deal-parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.deal-parties div,
+.deal-summary,
+.deal-remains {
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(0, 82, 67, 0.04);
+    border: 1px solid rgba(0, 82, 67, 0.08);
+}
+
+.deal-parties h4 {
+    margin: 0 0 10px;
+    color: #005243;
+}
+
+.deal-summary,
+.deal-remains {
+    margin-top: 14px;
+}
+
+.deal-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.bid-card {
+    padding: 20px;
+    border-radius: 18px;
+    background: #f7faf8;
+    border: 1px solid rgba(0, 82, 67, 0.12);
+    margin-bottom: 18px;
+}
+
+.bid-quantity-box {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(0, 82, 67, 0.04);
+    border: 1px solid rgba(0, 82, 67, 0.08);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    margin-top: 14px;
+    border-radius: 999px;
+    background: rgba(0, 82, 67, 0.1);
+    overflow: hidden;
+}
+
+.progress-bar div {
+    height: 100%;
+    border-radius: 999px;
+    background: #3FA7A3;
+}
+
+.progress-text {
+    margin-top: 8px;
+    font-weight: 800;
+    color: #005243;
+}
